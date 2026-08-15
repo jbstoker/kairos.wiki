@@ -8,6 +8,7 @@ Everything is plain JSON — auditable by hand.
 | `data/traditions/*.json` | the seven traditions (names, months, seasons, weekdays, elements, archetypes) |
 | `data/star_data.json` | the key stars and their seasonal meanings |
 | `data/checksums.json` | the running precession-checksum log |
+| `data/seasonal_data.json` | the user-editable seasonal produce & festivals (web + CLI) |
 | `data/ephemeris/` | where local JPL ephemeris files can live |
 
 Observation entry shape:

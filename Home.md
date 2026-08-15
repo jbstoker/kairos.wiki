@@ -2,6 +2,9 @@
 
 **Time you observe, not time you obey.**
 
+[![CI](https://github.com/jbstoker/kairos/actions/workflows/ci.yml/badge.svg)](https://github.com/jbstoker/kairos/actions)
+[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+
 Kairos is an open-source, offline-first, observation-based time system. It
 works without GPS, internet, or precomputed tables, and it anchors itself
 to what you can actually see: the sun, the moon, the stars, and the
