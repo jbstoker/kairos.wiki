@@ -11,8 +11,23 @@ worker). Open it two ways:
   # or just open web/index.html directly — the offline SunCalc engine takes over
   ```
 
-- **Visual leadership** — Kairos Time is the primary display; Gregorian is
-  a small footnote; the tradition is an optional layer.
+- **Unified spatial panel** — one `#kstDisplay` dashboard: the primary
+  Kairos line, the sky-dome observation matrix with the Gregorian clock in
+  its centre, and the metric footer (solar longitude, lunar age, planets,
+  celestial season). Gregorian is only the centre clock; the tradition is
+  an optional layer set in Configure.
+- **Sky-dome observation matrix** — the Sun and Moon are placed by their
+  real **altitude + azimuth** (vendored SunCalc) on a circular **degree
+  wheel** (0–360° every 30°, N/E/S/W cardinals — facing south, east is
+  left), with subtle altitude rings and a light-grey orbital band.
+- **Eclipse detection** — when the beads share azimuth, altitude and the
+  Moon is near a lunar node, the beads glow and the `#eclipse-status` line
+  lights up — tolerances cover partial eclipses (validated against the
+  2026-08-12 Wergea 89% partial eclipse).
+- **Solar-position display** — the primary line reads `HH:MM (DDD.D°)`:
+  time as a position, so the number and the bead always agree.
+- **Manual observer location** — ⚙️ Configure → 📍 Your location (lat/lon
+  fields + "Use my GPS"). No GPS required.
 - **Observation buttons** — calibrate solar noon two ways: 🌅 Sunrise + 🌇
   Sunset (noon is the midpoint) or, as a fallback, ⚖️ Equal Shadows (press
   when a stick's shadow equals the stick, morning and afternoon). Season
