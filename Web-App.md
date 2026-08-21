@@ -25,7 +25,8 @@ worker). Open it two ways:
   lights up — tolerances cover partial eclipses (validated against the
   2026-08-12 Wergea 89% partial eclipse).
 - **Solar-position display** — the primary line reads `HH:MM (DDD.D°)`:
-  time as a position, so the number and the bead always agree.
+  true solar time (12:00 = solar noon) with the Sun's real azimuth as the
+  degree, so the number and the bead always agree.
 - **Manual observer location** — ⚙️ Configure → 📍 Your location (lat/lon
   fields + "Use my GPS"). No GPS required.
 - **Observation buttons** — calibrate solar noon two ways: 🌅 Sunrise + 🌇

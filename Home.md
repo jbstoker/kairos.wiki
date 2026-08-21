@@ -50,7 +50,8 @@ The system is organised in three layers:
 - **Sky-dome observation matrix** — the web app places the Sun and Moon by
   their real altitude/azimuth on a circular degree wheel (0–360°, N/E/S/W),
   and detects solar eclipses (including partial ones) as overlapping beads.
-- **Solar-position display** — `HH:MM (DDD.D°)` — time as a position.
+- **Solar-position display** — `HH:MM (DDD.D°)` — true solar time (12:00 =
+  solar noon) with the Sun's real azimuth as the degree.
 - **Manual observer location** — no GPS? Set it in ⚙️ Configure.
 - **Continuous self-check** — a tracked precession checksum with a trend
   that reports drift instead of hiding it.

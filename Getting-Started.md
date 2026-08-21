@@ -46,7 +46,8 @@ What you get and what needs it:
   as overlapping beads.
 - Set your location in **⚙️ Configure → 📍 Your location** if the browser
   geolocation prompt is denied (no GPS required).
-- The primary line reads `HH:MM (DDD.D°) · day · month · season · year`.
+- The primary line reads `HH:MM (DDD.D°) · day · month · season · year` —
+  true solar time (12:00 = solar noon) and the Sun's azimuth in degrees.
 
 ## CLI
 ```
