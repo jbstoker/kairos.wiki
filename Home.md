@@ -48,7 +48,7 @@ The system is organised in three layers:
 - **Celestial engine (KST)** — solar longitude, lunar age, sidereal time,
   dawn stars, heliacal-rising hints, and planet positions.
 - **Sky-dome observation matrix** — the web app places the Sun and Moon by
-  their real altitude/azimuth on a circular degree wheel (0–360°, N/E/S/W),
+  their real altitude/azimuth on a circular degree wheel (0–360°),
   and detects solar eclipses (including partial ones) as overlapping beads.
 - **Solar-position display** — `HH:MM (DDD.D°)` — true solar time (12:00 =
   solar noon) with the Sun's real azimuth as the degree.

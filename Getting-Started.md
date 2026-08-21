@@ -42,7 +42,7 @@ What you get and what needs it:
 
 ## In the web app
 - The **sky-dome** shows the Sun and Moon by their real altitude/azimuth on
-  a circular degree wheel (0–360°, N/E/S/W); real solar eclipses light up
+  a circular degree wheel (0–360°); real solar eclipses light up
   as overlapping beads.
 - Set your location in **⚙️ Configure → 📍 Your location** if the browser
   geolocation prompt is denied (no GPS required).

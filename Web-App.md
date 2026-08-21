@@ -18,7 +18,7 @@ worker). Open it two ways:
   an optional layer set in Configure.
 - **Sky-dome observation matrix** — the Sun and Moon are placed by their
   real **altitude + azimuth** (vendored SunCalc) on a circular **degree
-  wheel** (0–360° every 30°, N/E/S/W cardinals — facing south, east is
+  wheel** (0–360° every 30° — facing south, east is
   left), with subtle altitude rings and a light-grey orbital band.
 - **Eclipse detection** — when the beads share azimuth, altitude and the
   Moon is near a lunar node, the beads glow and the `#eclipse-status` line
