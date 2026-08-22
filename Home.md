@@ -1,15 +1,18 @@
-# Kairos — Natural Time System
+<p align="center">
+  <img src="web/logo.svg" alt="Kairos logo" width="80" height="80">
+</p>
+
+# ☀️ Kairos
 
 **Time you observe, not time you obey.**
 
-[![CI](https://github.com/jbstoker/kairos/actions/workflows/ci.yml/badge.svg)](https://github.com/jbstoker/kairos/actions)
-[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+Kairos is a **living time system** — not a clock, but a companion.  
+It anchors itself to what you see: the sun, the moon, the stars, the seasons.
 
-Kairos is an open-source, offline-first, observation-based time system. It
-works without GPS, internet, or precomputed tables, and it anchors itself
-to what you can actually see: the sun, the moon, the stars, and the
-seasons. It is a companion to conventional calendars, not a replacement
-for them — a different way to *feel* time.
+It does not require GPS, internet, or a database.  
+It trusts your eyes.
+
+---
 
 
 ## Overview
@@ -48,15 +51,24 @@ The system is organised in three layers:
 - **Celestial engine (KST)** — solar longitude, lunar age, sidereal time,
   dawn stars, heliacal-rising hints, and planet positions.
 - **Sky-dome observation matrix** — the web app places the Sun and Moon by
-  their real altitude/azimuth on a circular degree wheel (0–360°),
-  and detects solar eclipses (including partial ones) as overlapping beads.
-- **Solar-position display** — `HH:MM (DDD.D°)` — true solar time (12:00 =
-  solar noon) with the Sun's real azimuth as the degree.
-- **Manual observer location** — no GPS? Set it in ⚙️ Configure.
+  their real altitude/azimuth on a circular degree wheel (0–360° every 30°,
+  altitude rings) and detects solar eclipses — including
+  partial ones — when the bodies share azimuth + altitude near a lunar node
+  (the 2026-08-12 Wergea partial eclipse is pinned by a regression test).
+- **Solar-position display** — the primary line reads `HH:MM (DDD.D°)`:
+  **true solar time** (12:00 = solar noon) with the Sun's real azimuth as
+  the degree — the number and the sky-dome bead always agree.
+- **Manual observer location** — no GPS? Set your coordinates in the
+  ⚙️ Configure tab (`kairos_location` in localStorage).
 - **Continuous self-check** — a tracked precession checksum with a trend
   that reports drift instead of hiding it.
 - **Offline-first PWA** — runs with no server at all (SunCalc in the
   browser), installable, fully local.
+- **Mobile-first UI** — collapsible energy/seasonal cards, a bottom tab
+  bar, and large touch targets.
+- **Honest data** — the phytochemical inventory ships with its own data
+  disclaimer: approximate public values, a clickable USDA FoodData Central
+  source link, and per-item user notes.
 - **Hardware clocks** — Raspberry Pi Pico and ESP32 firmware.
 - **GPLv3** — free to use, modify, and share; derivatives must stay open.
 
@@ -81,6 +93,7 @@ The system is organised in three layers:
 - **[Precession Checksum](Precession-Checksum)**
 - **[Web App](Web-App)**
 - **[Hardware](Hardware)**
+- **[Community](Community)**
 - **[Data & Formats](Data-and-Formats)**
 - **[API Reference](API-Reference)**
 - **[Configuration](Configuration)**

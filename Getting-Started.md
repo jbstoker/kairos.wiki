@@ -40,15 +40,6 @@ What you get and what needs it:
 3. Run `python core/timekeeper.py`
 4. Open `web/index.html` in your browser (or serve it)
 
-## In the web app
-- The **sky-dome** shows the Sun and Moon by their real altitude/azimuth on
-  a circular degree wheel (0–360°); real solar eclipses light up
-  as overlapping beads.
-- Set your location in **⚙️ Configure → 📍 Your location** if the browser
-  geolocation prompt is denied (no GPS required).
-- The primary line reads `HH:MM (DDD.D°) · day · month · season · year` —
-  true solar time (12:00 = solar noon) and the Sun's azimuth in degrees.
-
 ## CLI
 ```
 python core/timekeeper.py                          # show now

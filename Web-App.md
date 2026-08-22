@@ -14,21 +14,44 @@ worker). Open it two ways:
 - **Unified spatial panel** — one `#kstDisplay` dashboard: the primary
   Kairos line, the sky-dome observation matrix with the Gregorian clock in
   its centre, and the metric footer (solar longitude, lunar age, planets,
-  celestial season). Gregorian is only the centre clock; the tradition is
-  an optional layer set in Configure.
+  celestial season). Gregorian is only the centre clock; the calendar and
+  energy lenses are optional layers set in Configure.
 - **Sky-dome observation matrix** — the Sun and Moon are placed by their
-  real **altitude + azimuth** (vendored SunCalc) on a circular **degree
-  wheel** (0–360° every 30° — facing south, east is
-  left), with subtle altitude rings and a light-grey orbital band.
-- **Eclipse detection** — when the beads share azimuth, altitude and the
-  Moon is near a lunar node, the beads glow and the `#eclipse-status` line
-  lights up — tolerances cover partial eclipses (validated against the
-  2026-08-12 Wergea 89% partial eclipse).
-- **Solar-position display** — the primary line reads `HH:MM (DDD.D°)`:
-  true solar time (12:00 = solar noon) with the Sun's real azimuth as the
-  degree, so the number and the bead always agree.
-- **Manual observer location** — ⚙️ Configure → 📍 Your location (lat/lon
-  fields + "Use my GPS"). No GPS required.
+  real **altitude + azimuth** (vendored SunCalc, `web/static/js/
+  astronomy_engine.js`) on a circular **degree wheel** (0–360° every 30°,
+  on the corrected axis — facing south, east is left).
+  Altitude rings (20/40/60/80°) mark the bead scale (0° = the wheel edge,
+  90° = the zenith at the centre); bodies below the horizon clamp to the
+  wheel edge as dimmed ghost beads. A **twilight glow** (`#twilight-glow`)
+  fades around the horizon while the sun is between −12° and 0° altitude —
+  civil (−6…0°) up to 0.25 alpha, nautical (−12…−6°) up to 0.15 alpha,
+  both linear in altitude — and a **sunrise countdown**
+  (`#sunrise-countdown`) shows the real minutes until the next sunrise
+  (SunCalc `getTimes` at the observer's location, with a ~0.25°/min
+  vertical-rate fallback — that rate is exact only at the equator, so the
+  fallback undercounts minutes at higher latitudes).
+- **Eclipse detection** — when the beads share azimuth (≤ ~1.7°), altitude
+  (≤ 5°) and the Moon is near a lunar node (≤ ~19°), the beads glow and the
+  `#eclipse-status` line lights up — tolerances cover partial eclipses
+  (validated against the 2026-08-12 Wergea 89% partial eclipse).
+- **Solar-position display** — the primary line reads `HH:MM (DDD.D°)`
+  (`web/static/js/solar_time.js`): **true solar time** — 12:00 = solar
+  noon, via SunCalc — with the Sun's real azimuth as the degree, so the
+  number and the bead always agree.
+- **Lens selectors (calendar + energy)** — the old single tradition dropdown
+  is replaced by two lenses (`web/static/js/lens_manager.js` +
+  `energy_data.js`): a **📅 Calendar Lens** (`#calendar-lens`, persisted as
+  `kairos_calendar_lens`) rebuilds the primary line's date
+  (`web/static/js/unified_display.js`) for Kairos, Tartarian, Celtic,
+  Chinese, Vedic or Mystical, and a **🌿 Energy Lens** (`#energy-lens`,
+  persisted as `kairos_energy_lens`) reinterprets the energy card (archetype,
+  moon mood, element, festival, in-season food) through one of seven
+  traditions — Curanderismo, Taoist, Vedic, Pagan/Wiccan, Mesopotamian,
+  Egyptian, Mayan — or **None** for pure Kairos. All labels are i18n keys in
+  the 7-language catalog.
+- **Manual observer location** — ⚙️ Configure → 📍 Your location: lat/lon
+  fields + "Use my GPS". Saved to `kairos_location`; the dial reads it
+  live (no GPS required).
 - **Observation buttons** — calibrate solar noon two ways: 🌅 Sunrise + 🌇
   Sunset (noon is the midpoint) or, as a fallback, ⚖️ Equal Shadows (press
   when a stick's shadow equals the stick, morning and afternoon). Season
@@ -52,6 +75,13 @@ worker). Open it two ways:
   knowledge to `data/seasonal_data.json` when the server is running, else to
   this device (`web/seasonal_display.js` + `web/seasonal_defaults.js`,
   generated from the JSON by `tools/sync_seasonal.py`).
+- **Honest phytochemical inventory** — produce detail modals also carry a
+  compound list (approximate values from the USDA FoodData Central database
+  and other public references), a clickable source link, per-item user notes,
+  and a **data disclaimer** at the bottom (ℹ️, small and low-contrast): the
+  values are approximations, not lab-verified measurements for your specific
+  plant. Everything lives in `data/phytochemical_data.json`, bundled by
+  `tools/sync_phytochemical.py` and rendered by `web/phytochemical_display.js`.
 - **Offline planets** — the five naked-eye planets' tropical zodiac signs are
   computed in the browser (`web/planets.js`, compact orbital elements,
   verified against the Skyfield engine) when no backend is reachable.
@@ -59,3 +89,10 @@ worker). Open it two ways:
   or a canvas-rendered image; **📸 Capture Moment** lets you take (or pick) a
   photo, stamps it with the Kairos line, and shares it via the native share
   sheet (or downloads it as a PNG).
+- **Tidy, mobile-first layout** — the energy and In-season cards collapse
+  (tap their headers), the **🌅 Now / ⚙️ Configure** tab bar sits right
+  below the seasonal card on Now (and below the config content on
+  Configure) with only the inactive tab's button visible, the precession
+  self-check line sits below the community footer, the observation matrix
+  scales to 90% width, and the shared
+  action buttons (Capture · Share) form one segmented toolbar.

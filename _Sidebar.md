@@ -9,6 +9,7 @@
 - [Precession Checksum](Precession-Checksum)
 - [Web App](Web-App)
 - [Hardware](Hardware)
+- [Community](Community)
 - [Data & Formats](Data-and-Formats)
 - [API Reference](API-Reference)
 - [Configuration](Configuration)
