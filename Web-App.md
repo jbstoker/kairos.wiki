@@ -21,6 +21,10 @@ worker). Open it two ways:
   astronomy_engine.js`) on a circular **degree wheel** (0–360° every 30°,
   on the corrected axis — facing south, east is left).
   Altitude rings (20/40/60/80°) mark the bead scale (0° = the wheel edge,
+  zenith at the centre). A decorative **13-point natural ring**
+  (`web/static/js/degree_wheel.js`, 360/13 = 27.692307°) is drawn as a
+  separate inner ring — it never replaces the azimuth readout, so the header
+  number and the beads keep agreeing.
   90° = the zenith at the centre); bodies below the horizon clamp to the
   wheel edge as dimmed ghost beads. A **twilight glow** (`#twilight-glow`)
   fades around the horizon while the sun is between −12° and 0° altitude —
