@@ -9,7 +9,7 @@ modules/         food, energy, ritual layers
 data/            observations, traditions, star catalog, checksum log,
                  ephemeris, seasonal + phytochemical inventories
 web/             the PWA: index, styles, app logic, KST renderer, help
-                 layer, vendored SunCalc, Flask server
+                 layer, vendored SunCalc, Flask server, wearable watch face
 hardware/        Pico (MicroPython) + ESP32 (Arduino) firmware
 tests/           the pinned test suite
 docs/            philosophy, calibration, API, hardware guide, Wikipedia draft

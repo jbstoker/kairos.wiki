@@ -96,3 +96,14 @@ worker). Open it two ways:
   self-check line sits below the community footer, the observation matrix
   scales to 90% width, and the shared
   action buttons (Capture · Share) form one segmented toolbar.
+- **Wearable watch face** — a fully isolated sibling page
+  (`web/watch.html`, linked as *⌚ Wearable watch face* in the footer).
+  It loads ONLY the shared engine (`lib/suncalc.js` +
+  `static/js/solar_time.js` + `static/js/kairos_calendar.js`) — never the
+  main app scripts — so it can't break the app. It renders only the clock:
+  true solar time large, a tiny ☀ azimuth + 🌙 phase caption, and the
+  compact Kairos date line (`web/static/js/watch.js`, `static/css/watch.css`).
+  `?min=1` hides the captions for a pure clock; `?lat=&lon=` fixes a
+  location (persisted to the shared `kairos_location`). Installs as a
+  fullscreen PWA (`watch.webmanifest`) and is cached by the service worker
+  for offline use.
