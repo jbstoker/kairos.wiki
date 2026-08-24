@@ -92,6 +92,7 @@ The system is organised in three layers:
 - **[Celestial Engine (KST)](Celestial-Engine)**
 - **[Precession Checksum](Precession-Checksum)**
 - **[Web App](Web-App)**
+- **[Time Calculation](Time-Calculation)**
 - **[Hardware](Hardware)**
 - **[Community](Community)**
 - **[Data & Formats](Data-and-Formats)**
